@@ -1,0 +1,8 @@
+.next/
+node_modules/
+.env*.local
+.env
+out/
+npm-debug.log*
+.DS_Store
+*.pem
