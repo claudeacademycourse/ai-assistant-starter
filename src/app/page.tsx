@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Sparkles, MessageCircle, Zap, Shield } from "lucide-react";
 
-// Feature cards displayed below the hero
 const FEATURES = [
   {
     icon: MessageCircle,
@@ -25,25 +24,27 @@ const FEATURES = [
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen bg-[#13131f] text-white">
-      {/* ── Nav ── */}
-      <nav className="flex items-center justify-between px-6 py-5 max-w-5xl mx-auto">
-        <div className="flex items-center gap-2 text-lg font-semibold">
-          <Sparkles className="text-violet-400" size={20} />
-          <span>AI Assistant</span>
+    <main className="min-h-screen bg-[#17191a] text-white">
+      {/* ── Nav — Jet Black bar spanning full width ── */}
+      <nav className="bg-[#092327] border-b border-surface-border">
+        <div className="flex items-center justify-between px-6 py-5 max-w-5xl mx-auto">
+          <div className="flex items-center gap-2 text-lg font-semibold">
+            <Sparkles className="text-brand-teal" size={20} />
+            <span>AI Assistant</span>
+          </div>
+          <Link
+            href="/chat"
+            className="text-sm text-brand-teal hover:text-brand-sky transition-colors"
+          >
+            Open Chat
+          </Link>
         </div>
-        <Link
-          href="/chat"
-          className="text-sm text-violet-400 hover:text-violet-300 transition-colors"
-        >
-          Open Chat
-        </Link>
       </nav>
 
       {/* ── Hero ── */}
       <section className="max-w-5xl mx-auto px-6 pt-24 pb-20 text-center">
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 bg-violet-950/60 border border-violet-800/50 rounded-full px-4 py-1.5 text-sm text-violet-300 mb-8">
+        <div className="inline-flex items-center gap-2 bg-surface-card border border-surface-border rounded-full px-4 py-1.5 text-sm text-brand-sky mb-8">
           <Sparkles size={14} />
           Powered by smart logic
         </div>
@@ -55,20 +56,19 @@ export default function LandingPage() {
         </h1>
 
         {/* Subtext */}
-        <p className="text-lg sm:text-xl text-slate-400 max-w-xl mx-auto mb-10">
+        <p className="text-lg sm:text-xl text-[#90C2E7]/70 max-w-xl mx-auto mb-10">
           Ask anything. Get instant help.
         </p>
 
         {/* CTA button */}
         <Link href="/chat">
-          <button className="inline-flex items-center gap-2 bg-violet-600 hover:bg-violet-500 text-white font-semibold px-8 py-3.5 rounded-xl text-base transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-violet-900/40">
+          <button className="inline-flex items-center gap-2 bg-brand-teal hover:bg-[#00c4c0] text-[#092327] font-semibold px-8 py-3.5 rounded-xl text-base transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-[#00A9A5]/20">
             <MessageCircle size={18} />
             Start Chatting
           </button>
         </Link>
 
-        {/* Subtle hint below CTA */}
-        <p className="mt-4 text-xs text-slate-600">No account needed. Free to use.</p>
+        <p className="mt-4 text-xs text-[#4E8098]/60">No account needed. Free to use.</p>
       </section>
 
       {/* ── Feature Cards ── */}
@@ -79,13 +79,13 @@ export default function LandingPage() {
             return (
               <div
                 key={feature.title}
-                className="bg-surface-card border border-surface-border rounded-2xl p-6 hover:border-violet-800/50 transition-colors"
+                className="bg-surface-card border border-surface-border rounded-2xl p-6 hover:border-brand-teal/40 transition-colors"
               >
-                <div className="w-10 h-10 bg-violet-950/70 rounded-xl flex items-center justify-center mb-4">
-                  <Icon size={20} className="text-violet-400" />
+                <div className="w-10 h-10 bg-[#092327] rounded-xl flex items-center justify-center mb-4 border border-surface-border">
+                  <Icon size={20} className="text-brand-teal" />
                 </div>
                 <h3 className="font-semibold text-white mb-2">{feature.title}</h3>
-                <p className="text-sm text-slate-400 leading-relaxed">
+                <p className="text-sm text-brand-sky/60 leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -94,8 +94,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── Footer ── */}
-      <footer className="border-t border-surface-border text-center py-8 text-xs text-slate-600">
+      {/* ── Footer — Jet Black bar spanning full width ── */}
+      <footer className="bg-[#092327] border-t border-surface-border text-center py-8 text-xs text-[#4E8098]/50">
         AI Assistant Starter &mdash; Built with Next.js &amp; Tailwind CSS
       </footer>
     </main>

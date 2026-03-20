@@ -13,19 +13,19 @@ const config: Config = {
         mono: ["var(--font-geist-mono)", "monospace"],
       },
       colors: {
-        // Brand palette used across the app
+        // Brand palette
         brand: {
-          purple: "#8b5cf6",
-          "purple-light": "#a78bfa",
-          "purple-dark": "#6d28d9",
-          blue: "#3b82f6",
+          teal: "#00A9A5",       // Light Sea Green — primary accent
+          "teal-dark": "#0B5351", // Pine Teal — darker teal
+          blue: "#4E8098",        // Air Force Blue — secondary accent
+          sky: "#90C2E7",         // Sky Blue — light highlights
         },
-        // Surface colors for the dark theme
+        // Surface colors built from Jet Black (#092327)
         surface: {
-          DEFAULT: "#1e1e2e",
-          card: "#252537",
-          border: "#2e2e45",
-          hover: "#2a2a3f",
+          DEFAULT: "#0c2f2f",   // slightly lifted from jet black
+          card: "#0f3d3a",      // Pine Teal direction, muted
+          border: "#1a5250",    // visible border against card
+          hover: "#134343",     // hover state
         },
       },
       animation: {

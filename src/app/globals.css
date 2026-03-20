@@ -6,14 +6,13 @@
 /* ── Base overrides ── */
 @layer base {
   html {
-    /* Smooth scrolling throughout the app */
     scroll-behavior: smooth;
   }
 
   body {
-    /* Dark background as the default canvas */
-    background-color: #13131f;
-    color: #e2e2f0;
+    /* Dark grey canvas — headers and footers stay Jet Black */
+    background-color: #17191a;
+    color: #d6eff0;
   }
 
   /* Custom scrollbar for the chat pane */
@@ -24,23 +23,23 @@
     background: transparent;
   }
   .chat-scroll::-webkit-scrollbar-thumb {
-    background-color: #2e2e45;
+    background-color: #1a5250;
     border-radius: 999px;
   }
 }
 
 /* ── Utility classes ── */
 @layer utilities {
-  /* Purple gradient used for headline text */
+  /* Teal-to-sky gradient used for headline text */
   .gradient-text {
-    background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 100%);
+    background: linear-gradient(135deg, #00A9A5 0%, #90C2E7 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  /* Glowing border effect for the input box */
+  /* Glowing border — teal glow on focus */
   .glow-border:focus-within {
-    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 0 0 2px rgba(0, 169, 165, 0.35);
   }
 }

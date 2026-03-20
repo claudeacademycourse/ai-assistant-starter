@@ -45,7 +45,7 @@ export function ChatInput({ value, onChange, onSubmit, disabled }: ChatInputProp
   const canSend = !disabled && value.trim().length > 0;
 
   return (
-    <div className="border-t border-surface-border bg-[#13131f] p-4">
+    <div className="border-t border-surface-border bg-[#092327] p-4">
       <div
         className={`
           flex items-end gap-3 bg-surface-card border rounded-2xl px-4 py-3
@@ -79,8 +79,8 @@ export function ChatInput({ value, onChange, onSubmit, disabled }: ChatInputProp
             flex-shrink-0 w-8 h-8 rounded-xl flex items-center justify-center
             transition-all duration-150
             ${canSend
-              ? "bg-violet-600 hover:bg-violet-500 text-white shadow-lg shadow-violet-900/30 hover:scale-105 active:scale-95"
-              : "bg-surface-hover text-slate-600 cursor-not-allowed"
+              ? "bg-brand-teal hover:bg-[#00c4c0] text-[#092327] shadow-lg shadow-brand-teal/20 hover:scale-105 active:scale-95"
+              : "bg-surface-hover text-surface-border cursor-not-allowed"
             }
           `}
         >

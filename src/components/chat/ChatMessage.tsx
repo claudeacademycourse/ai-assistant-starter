@@ -8,11 +8,41 @@ type ChatMessageProps = {
 };
 
 /**
+ * Converts a small subset of markdown to HTML spans:
+ * - **bold** → <strong>
+ * - newlines → <br />
+ *
+ * We keep this minimal on purpose — no extra library needed.
+ */
+function renderMarkdown(text: string): React.ReactNode {
+  // Split on **...**  to handle bold segments
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={i} className="font-semibold text-white">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    // Render newlines as line breaks
+    return part.split("\n").map((line, j, arr) => (
+      <span key={`${i}-${j}`}>
+        {line}
+        {j < arr.length - 1 && <br />}
+      </span>
+    ));
+  });
+}
+
+/**
  * ChatMessage
  *
  * Renders a single message bubble.
- * User messages appear on the right (indigo tint).
- * Assistant messages appear on the left (dark card style).
+ * User messages appear on the right (Air Force Blue).
+ * Assistant messages appear on the left (Pine Teal card style).
+ * Assistant text supports **bold** and line breaks.
  */
 export function ChatMessage({ message }: ChatMessageProps) {
   const isUser = message.role === "user";
@@ -27,26 +57,26 @@ export function ChatMessage({ message }: ChatMessageProps) {
       <div
         className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${
           isUser
-            ? "bg-indigo-600"
-            : "bg-violet-950 border border-violet-800/50"
+            ? "bg-brand-blue"
+            : "bg-surface-card border border-surface-border"
         }`}
       >
         {isUser ? (
           <User size={16} className="text-white" />
         ) : (
-          <Sparkles size={14} className="text-violet-400" />
+          <Sparkles size={14} className="text-brand-teal" />
         )}
       </div>
 
       {/* Bubble */}
       <div
-        className={`max-w-[75%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
+        className={`max-w-[78%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
           isUser
-            ? "bg-indigo-600 text-white rounded-tr-sm"
-            : "bg-surface-card border border-surface-border text-slate-200 rounded-tl-sm"
+            ? "bg-brand-blue text-white rounded-tr-sm"
+            : "bg-surface-card border border-surface-border text-[#c8e8ea] rounded-tl-sm"
         }`}
       >
-        {message.content}
+        {isUser ? message.content : renderMarkdown(message.content)}
       </div>
     </div>
   );
