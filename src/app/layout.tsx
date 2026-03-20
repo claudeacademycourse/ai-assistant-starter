@@ -18,6 +18,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "AI Assistant — Ask Anything",
   description: "A clean AI assistant starter app built with Next.js.",
+  icons: {
+    icon: "/ca-logo.png",
+    apple: "/ca-logo.png",
+  },
 };
 
 export default function RootLayout({

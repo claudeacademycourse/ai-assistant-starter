@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Sparkles, MessageCircle, Zap, Shield } from "lucide-react";
 
 const FEATURES = [
@@ -95,8 +96,23 @@ export default function LandingPage() {
       </section>
 
       {/* ── Footer — Jet Black bar spanning full width ── */}
-      <footer className="bg-[#092327] border-t border-surface-border text-center py-8 text-xs text-[#4E8098]/50">
-        AI Assistant Starter &mdash; Built with Next.js &amp; Tailwind CSS
+      <footer className="bg-[#092327] border-t border-surface-border py-8">
+        <div className="flex flex-col items-center gap-3">
+          <p className="text-xs text-[#4E8098]/50">
+            AI Assistant Starter &mdash; Built with Next.js &amp; Tailwind CSS
+          </p>
+          <div className="flex items-center gap-2 text-xs text-[#4E8098]/40">
+            <span>Powered by</span>
+            <Image
+              src="/ca-logo.png"
+              alt="Claude Academy"
+              width={22}
+              height={22}
+              className="opacity-50 hover:opacity-80 transition-opacity"
+            />
+            <span className="text-[#90C2E7]/50 font-medium">Claude Academy</span>
+          </div>
+        </div>
       </footer>
     </main>
   );
